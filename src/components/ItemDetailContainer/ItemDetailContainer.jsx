@@ -1,39 +1,39 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import ItemDetail from '../ItemDetail/ItemDetail';
+import { useEffect, useState } from "react"
+import { useParams } from "react-router-dom"
+import { ItemDetail } from "../ItemDetail/ItemDetail";
 
-const API_ENDPOINT = 'https://68fc1d4496f6ff19b9f441ca.mockapi.io/api/productos';
+export const ItemDetailContainer = () => {
+    const [detail, setDetail] = useState({});
+    const {id} = useParams();
 
-function ItemDetailContainer() {
-  const { id } = useParams();
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    setLoading(true);
-    fetch(`${API_ENDPOINT}/${id}`)
-      .then(res => {
-        if (!res.ok) throw new Error('Producto no encontrado');
+    useEffect(() => {
+    fetch("https://68fc1d4496f6ff19b9f441ca.mockapi.io/api/productos/")
+    .then((res)=>{
+        if(!res.ok){
+            throw new Error ("Hubo un problema buscando el producto");
+        }
         return res.json();
-      })
-      .then(data => {
-        setProduct(data);
-        setError(null);
-      })
-      .catch(err => {
-        setError('No se pudo cargar el detalle del producto.');
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [id]);
-
-  if (loading) return <h2>Cargando detalle del producto... 🧖‍♀️</h2>;
-  if (error || !product) return <h2 style={{ color: 'red' }}>{error || "Detalle no disponible."}</h2>;
-
-  return (
-    <ItemDetail product={product} />
-  );
+    })
+    .then((data)=>{
+        const found = data.find(prod => prod.id === id);
+        if(found){
+            setDetail(found)
+        }else{
+            throw new Error ("Producto no encontrado");
+        }
+    })
+    .catch((err)=>{
+        console.log(err)
+    });
+    }, [id]);
+    
+    return (
+        <main>
+            {Object.keys(detail).length ? (
+                <ItemDetail detail={detail} />
+            ) : (
+                <p>Cargando...</p>
+            )}
+        </main>
+    );
 }
-export default ItemDetailContainer;

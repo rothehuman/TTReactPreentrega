@@ -1,13 +1,16 @@
-import React from 'react';
-import Item from '../Item/Item';
+import { Link } from "react-router-dom"
+import { Item } from "../Item/Item"
 
-function ItemList({ items }) {
-  return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', padding: '20px' }}>
-      {items.map(product => (
-        <Item key={product.id} product={product} />
-      ))}
-    </div>
-  );
-}
-export default ItemList;
+export const ItemList = ({list}) => {
+    return (
+        <>
+            {list && list.length > 0 ? ( 
+                list.map((prod) => <Link to={`/detail/${prod.id}`} key={prod.id}>
+                    <Item {...prod}/>
+                </Link>)
+            )
+            
+            : <p>Cargando productos...</p>}
+        </>
+    );
+};

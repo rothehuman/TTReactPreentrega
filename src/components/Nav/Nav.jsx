@@ -1,18 +1,28 @@
-import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
-import { CartContext } from '../../context/CartContext';
+import { useCartContext } from "../../context/CartContext/useCartContext";
+import { Link } from "react-router-dom";
 
-function Nav() {
-  const { cartCount } = useContext(CartContext);
-  
-  return (
-    <nav style={{ display: 'flex', justifyContent: 'space-around', padding: '15px', backgroundColor: '#f4f4f4' }}>
-      <Link to="/">Inicio</Link>
-      <Link to="/shop">Tienda</Link>
-      <Link to="/about">Nosotros</Link>
-      
-      <Link to="/cart">Carrito ({cartCount})</Link> 
+export const Nav = () => {
+    const {getTotalItems} = useCartContext();
+
+    return (
+    <nav>
+        <ul>
+            <li>
+                <Link to={"/"}>Home</Link>
+            </li>
+            <li>
+                <Link>Dulce</Link>
+            </li>
+            <li>
+                <Link>Salado</Link>
+            </li>
+            <li>
+                <Link>Carrito</Link>
+                {getTotalItems() > 0 && (
+                    <span className="in-cart">{getTotalItems()}</span>
+                )}
+            </li>
+        </ul>
     </nav>
-  );
-}
-export default Nav;
+    );
+};
